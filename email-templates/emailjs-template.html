@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChillThrive - Email Verification</title>
+</head>
+
+<body
+    style="margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background-color: #0a0a0a; color: #ffffff;">
+
+    <!-- Main Container -->
+    <table role="presentation" style="width: 100%; border-collapse: collapse; background-color: #0a0a0a;">
+        <tr>
+            <td align="center" style="padding: 40px 20px;">
+
+                <!-- Email Content Card -->
+                <table role="presentation"
+                    style="max-width: 600px; width: 100%; border-collapse: collapse; background: linear-gradient(135deg, #0f172a 0%, #0a0a0a 100%); border-radius: 24px; border: 1px solid rgba(255, 255, 255, 0.1); overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);">
+
+                    <!-- Header with Gradient -->
+                    <tr>
+                        <td style="padding: 0;">
+                            <div
+                                style="background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%); padding: 40px 40px 60px; text-align: center; position: relative;">
+                                <!-- Decorative circles -->
+                                <div
+                                    style="position: absolute; top: -50px; right: -50px; width: 150px; height: 150px; background: rgba(255, 255, 255, 0.1); border-radius: 50%; filter: blur(40px);">
+                                </div>
+                                <div
+                                    style="position: absolute; bottom: -30px; left: -30px; width: 100px; height: 100px; background: rgba(255, 255, 255, 0.1); border-radius: 50%; filter: blur(30px);">
+                                </div>
+
+                                <!-- Logo Icon -->
+                                <div style="position: relative; z-index: 1;">
+                                    <div
+                                        style="display: inline-block; width: 64px; height: 64px; background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(10px); border-radius: 16px; margin-bottom: 20px; padding: 16px; border: 1px solid rgba(255, 255, 255, 0.3);">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"
+                                            viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M12 2v12l8.485 4.243" />
+                                            <path d="M12 2v12L3.515 18.243" />
+                                            <path d="M12 14v8" />
+                                            <circle cx="12" cy="22" r="2" />
+                                        </svg>
+                                    </div>
+                                    <h1
+                                        style="margin: 0; font-size: 28px; font-weight: 700; color: white; letter-spacing: -0.5px;">
+                                        CHILL<span style="color: rgba(255, 255, 255, 0.9);">THRIVE</span>
+                                    </h1>
+                                    <p
+                                        style="margin: 8px 0 0; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: rgba(255, 255, 255, 0.8); font-weight: 500;">
+                                        Recovery & Performance
+                                    </p>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Main Content -->
+                    <tr>
+                        <td style="padding: 40px;">
+
+                            <!-- Greeting -->
+                            <h2 style="margin: 0 0 16px; font-size: 24px; font-weight: 700; color: #ffffff;">
+                                Hello {{to_name}},
+                            </h2>
+
+                            <p style="margin: 0 0 32px; font-size: 16px; line-height: 1.6; color: #a1a1aa;">
+                                Welcome to ChillThrive! To complete your registration and secure your account, please
+                                use the verification code below:
+                            </p>
+
+                            <!-- OTP Code Box -->
+                            <div
+                                style="background: linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%); border: 2px solid rgba(6, 182, 212, 0.3); border-radius: 16px; padding: 32px; text-align: center; margin: 32px 0; position: relative; overflow: hidden;">
+                                <!-- Decorative elements -->
+                                <div
+                                    style="position: absolute; top: -20px; right: -20px; width: 80px; height: 80px; background: rgba(6, 182, 212, 0.1); border-radius: 50%; filter: blur(20px);">
+                                </div>
+
+                                <p
+                                    style="margin: 0 0 12px; font-size: 12px; text-transform: uppercase; letter-spacing: 2px; color: #06b6d4; font-weight: 600;">
+                                    Verification Code
+                                </p>
+
+                                <!-- The OTP Code -->
+                                <div
+                                    style="font-size: 48px; font-weight: 700; letter-spacing: 12px; color: #ffffff; font-family: 'Courier New', monospace; margin: 16px 0; text-shadow: 0 0 20px rgba(6, 182, 212, 0.3); position: relative; z-index: 1;">
+                                    {{otp_code}}
+                                </div>
+
+                                <p style="margin: 16px 0 0; font-size: 14px; color: #71717a;">
+                                    Valid for <strong style="color: #06b6d4;">{{valid_minutes}} minutes</strong>
+                                </p>
+                            </div>
+
+                            <!-- Expiration Info -->
+                            <div
+                                style="background: rgba(255, 255, 255, 0.03); border-left: 3px solid #06b6d4; border-radius: 8px; padding: 16px 20px; margin: 24px 0;">
+                                <p style="margin: 0; font-size: 14px; color: #a1a1aa;">
+                                    ⏰ <strong style="color: #ffffff;">Expires at:</strong> {{expiration_time}}
+                                </p>
+                            </div>
+
+                            <!-- Security Warning -->
+                            <div
+                                style="background: rgba(234, 179, 8, 0.1); border: 1px solid rgba(234, 179, 8, 0.3); border-radius: 12px; padding: 20px; margin: 32px 0;">
+                                <div style="display: flex; align-items: flex-start;">
+                                    <div style="flex-shrink: 0; margin-right: 12px;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                            viewBox="0 0 24 24" fill="none" stroke="#eab308" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="12" cy="12" r="10" />
+                                            <line x1="12" y1="8" x2="12" y2="12" />
+                                            <line x1="12" y1="16" x2="12.01" y2="16" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p style="margin: 0 0 8px; font-size: 14px; font-weight: 600; color: #eab308;">
+                                            🔒 Security Notice
+                                        </p>
+                                        <p style="margin: 0; font-size: 13px; line-height: 1.6; color: #a1a1aa;">
+                                            {{security_notice}}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Additional Info -->
+                            <p style="margin: 24px 0 0; font-size: 14px; line-height: 1.6; color: #71717a;">
+                                If you didn't request this verification code, please ignore this email or
+                                <a href="mailto:support@chillthrive.com"
+                                    style="color: #06b6d4; text-decoration: none; font-weight: 600;">contact our support
+                                    team</a>
+                                if you have concerns about your account security.
+                            </p>
+
+                        </td>
+                    </tr>
+
+                    <!-- Footer -->
+                    <tr>
+                        <td
+                            style="padding: 32px 40px; background: rgba(255, 255, 255, 0.02); border-top: 1px solid rgba(255, 255, 255, 0.05);">
+                            <p style="margin: 0 0 16px; font-size: 16px; font-weight: 600; color: #ffffff;">
+                                Best regards,<br />
+                                The {{app_name}} Team
+                            </p>
+
+                            <!-- Social Links (Optional) -->
+                            <div style="margin: 24px 0;">
+                                <a href="#"
+                                    style="display: inline-block; margin-right: 16px; color: #71717a; text-decoration: none; font-size: 13px; transition: color 0.3s;">Twitter</a>
+                                <a href="#"
+                                    style="display: inline-block; margin-right: 16px; color: #71717a; text-decoration: none; font-size: 13px; transition: color 0.3s;">Instagram</a>
+                                <a href="#"
+                                    style="display: inline-block; color: #71717a; text-decoration: none; font-size: 13px; transition: color 0.3s;">LinkedIn</a>
+                            </div>
+
+                            <!-- Legal Links -->
+                            <div
+                                style="margin: 16px 0 0; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.05);">
+                                <p style="margin: 0; font-size: 11px; color: #52525b; line-height: 1.6;">
+                                    © {{current_year}} ChillThrive Inc. All rights reserved.<br />
+                                    <a href="#"
+                                        style="color: #71717a; text-decoration: none; margin-right: 12px;">Privacy
+                                        Policy</a>
+                                    <a href="#" style="color: #71717a; text-decoration: none;">Terms of Service</a>
+                                </p>
+                            </div>
+                        </td>
+                    </tr>
+
+                </table>
+
+                <!-- Unsubscribe (Required by many email providers) -->
+                <table role="presentation"
+                    style="max-width: 600px; width: 100%; border-collapse: collapse; margin-top: 20px;">
+                    <tr>
+                        <td style="text-align: center; padding: 20px;">
+                            <p style="margin: 0; font-size: 11px; color: #52525b; line-height: 1.6;">
+                                This is a transactional email required to complete your registration.<br />
+                                You're receiving this because you created an account at ChillThrive.
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+
+            </td>
+        </tr>
+    </table>
+
+</body>
+
+</html>

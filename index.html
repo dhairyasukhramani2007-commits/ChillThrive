@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+
+    <!-- Security & Privacy -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <!-- SEO & Metadata -->
+    <title>Chill Thrive - Premium Wellness & Recovery Studio</title>
+    <meta name="title" content="Chill Thrive - Wellness Studio" />
+    <meta name="description"
+        content="Experience elite cold therapy, ice baths, jacuzzi sessions, and steam therapy. Book your recovery session at Chill Thrive's premium wellness centers." />
+    <meta name="keywords"
+        content="ice bath, cold therapy, wellness, recovery, jacuzzi, steam bath, chill thrive, health, resilience, gujarat, surat" />
+    <meta name="author" content="Chill Thrive Wellness" />
+    <meta name="theme-color" content="#0f172a" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://chillthrive-pk.vercel.app/" />
+    <meta property="og:title" content="Chill Thrive - Premium Wellness & Recovery" />
+    <meta property="og:description"
+        content="Recharge your body and mind with our state-of-the-art ice baths and recovery zones." />
+    <meta property="og:image" content="/og-image.jpg" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:site" content="@ChillThrive" />
+    <meta property="twitter:title" content="Chill Thrive - Wellness Studio" />
+    <meta property="twitter:description" content="Premium recovery sessions for elite performance." />
+    <meta property="twitter:image" content="/og-image.jpg" />
+
+    <!-- Performance: Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Montserrat:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Critical CSS for Preloader (Immediate Visual Feedback) -->
+    <style>
+        /* Initial Loading State Styles */
+        #initial-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #0f172a;
+            z-index: 9999;
+            flex-direction: column;
+            transition: opacity 0.5s ease-out;
+        }
+
+        .loader-logo {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        .loader-spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            border-top-color: #38bdf8;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(0.95);
+                opacity: 0.8;
+            }
+
+            50% {
+                transform: scale(1.05);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="root"></div>
+
+    <!-- Fallback Content for No-JS -->
+    <noscript>
+        <div style="padding: 2rem; text-align: center; color: white;">
+            <h1>Chill Thrive</h1>
+            <p>Please enable JavaScript to access the wellness platform.</p>
+        </div>
+    </noscript>
+
+    <!-- Entry Point -->
+    <script type="module" src="/src/main.tsx"></script>
+
+    <!-- Cleanup Loader Script -->
+    <script>
+        // Simple script to remove scroll lock once React mounts (optional fallback)
+        window.addEventListener('load', () => {
+            document.body.style.overflow = 'auto';
+        });
+    </script>
+</body>
+
+</html>
